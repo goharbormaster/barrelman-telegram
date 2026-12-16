@@ -1,5 +1,7 @@
 # Telegram Barrelman
 
+<a href="#contributors"><img src="https://img.shields.io/badge/all_contributors-0-orange.svg?style=flat-square" alt="All Contributors"></a>
+
 Delivers HarborMaster alerts to a Telegram chat via the Bot API (`sendMessage`).
 
 Each alert is sent as one plain message:
@@ -65,3 +67,16 @@ Built by `cmd/tools/buildplugins` into `plugins/barrelmen/<os>/<arch>/telegram.h
 - **Message templates:** set the reserved `template` connection key (same editor) to customize the body with a Go `text/template` over the alert fields (`.Title`, `.Severity`, `.Domain`, `.Labels.scope`, …) — see the [Barrelmen documentation](../../../docs/barrelmen.md#message-templates). With `parseMode` enabled, the rendered template is tried as-is first (valid intentional markup is preserved); the escaped/plain retries above only happen after a Telegram parse rejection.
 - Requests time out after 30s; the host retries a failed delivery once.
 - The token is stored write-only (redacted in API responses); scope configs are redacted the same way.
+
+
+## Contributors
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
