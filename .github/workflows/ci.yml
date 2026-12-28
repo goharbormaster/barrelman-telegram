@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   build:
-    name: "Telegram barrelman (vet, race tests, cross-builds)"
+    name: "Telegram barrelman (vet, race tests, cross-builds, actionlint)"
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -81,3 +81,7 @@ jobs:
           test -s /tmp/telegram.hbp
           test -s /tmp/telegram-linux-arm64.hbp
           test -s /tmp/telegram-windows-arm64.hbp
+      # Workflow changes can otherwise only be exercised by a real run.
+      - name: actionlint
+        working-directory: barrelman
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
